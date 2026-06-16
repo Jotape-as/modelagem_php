@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\MusicController;
+use App\Http\Controllers\ArtistController;
+use App\Http\Controllers\AlbumController;
 use App\Models\Music;
 use App\Models\User;
 use Illuminate\Support\Facades\Log;
@@ -26,7 +28,6 @@ Route::get("/users", function (Request $request) {
     return $users;
 });
 
-
 Route::get("/create-test-music", function (Request $request) {
     Music::create([
         'name' => "Delírios",
@@ -43,4 +44,8 @@ Route::delete("/musics/{music}", [MusicController::class, 'destroy'])->name('mus
 Route::get("/musics/{id}/edit", [MusicController::class, 'edit'])->name('musics.edit');
 Route::put("/musics/{music}", [MusicController::class, 'update'])->name('musics.update');
 
+Route::get('/artists/create', [ArtistController::class, 'create'])->name('artists.create');
+Route::post('/artists', [ArtistController::class, 'store'])->name('artists.store');
 
+Route::get('/albums/create', [AlbumController::class, 'create'])->name('albums.create');
+Route::post('/albums', [AlbumController::class, 'store'])->name('albums.store');
